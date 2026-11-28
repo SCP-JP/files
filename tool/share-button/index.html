@@ -233,6 +233,7 @@ pre.code { margin: 0; padding: 10px 12px; background: #1e1e22; color: #f2f2f2; b
 
   // コンテストごとの variant と、自動で付くボタンの見た目。コンテストが増えたら先頭に足す
   var EVENTS = [
+    { id: "event26-team01", name: "チームコンテスト2026", design: { shape: "rich-square", colors: { border: "var(--teamcon2026-share-color, #878787)" } } },
     { id: "event26-summer01", name: "夢のコンテスト2026", design: { shape: "rich-rounded", hr: true, colors: { border: "#601c3e" } } },
     { id: "event25-time01", name: "時のコンテスト2025", design: null }
   ];
@@ -490,7 +491,11 @@ pre.code { margin: 0; padding: 10px 12px; background: #1e1e22; color: #f2f2f2; b
       label.className = "color";
       var input = document.createElement("input");
       input.type = "color";
-      input.value = state.colors[f.key] != null ? state.colors[f.key] : defaults[f.key];
+      var color = state.colors[f.key] != null ? state.colors[f.key] : defaults[f.key];
+      if (/^var\(\s*--[^,]+,.+\)$/.test(color)) {
+        color = color.replace(/^var\(\s*--[^,]+,/, "").replace(/\)$/, "").trim();
+      }
+      input.value = color;
       input.addEventListener("input", function () {
         state.colors[f.key] = input.value;
         reset.hidden = false;
