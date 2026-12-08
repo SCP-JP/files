@@ -368,7 +368,7 @@ pre.code { margin: 0; padding: 10px 12px; background: #1e1e22; color: #f2f2f2; b
     if (state.title.trim()) props.push(["title", encodeTitle(state.title.trim())]);
     var fullname = normalizeFullname(state.fullname);
     if (fullname) props.push(["fullname", fullname]);
-    if (isContest() || state.second) props.push(["nocss", "a"]);
+    if (isContest() || state.second) props.push(["nocss", "-"]);
     if (isContest() && eventId()) props.push(["event", eventId()]);
     if (state.lp) { props.push(["lpstart", "_"]); props.push(["lpend", "_"]); }
     return props;
@@ -378,7 +378,7 @@ pre.code { margin: 0; padding: 10px 12px; background: #1e1e22; color: #f2f2f2; b
     if (props.length === 0) return "[[include :scp-jp:component:share-button]]";
     return ["[[include :scp-jp:component:share-button"].concat(props.map(function (p) { return "|" + p[0] + "=" + p[1]; }), ["]]"]).join("\n");
   }
-  var HIDE_CODE = includeCode([["nocss", "a"], ["template", "hide"]]);
+  var HIDE_CODE = includeCode([["nocss", "-"], ["template", "hide"]]);
 
   function codeBlocks() {
     if (hidesOnly()) {
